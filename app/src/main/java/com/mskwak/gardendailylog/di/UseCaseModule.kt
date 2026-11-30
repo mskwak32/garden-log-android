@@ -391,4 +391,18 @@ class UseCaseModule {
     ): SetDiaryListPeriodUnitUseCase {
         return SetDiaryListPeriodUnitUseCase(userPreferenceRepository)
     }
+
+    @Provides
+    fun provideGetIsChildUserUseCase(
+        userPreferenceRepository: UserPreferenceRepository
+    ): GetIsChildUserUseCase {
+        return GetIsChildUserUseCase(userPreferenceRepository)
+    }
+
+    @Provides
+    fun provideSetIsChildUserUseCase(
+        userPreferenceRepository: UserPreferenceRepository
+    ): SetIsChildUserUseCase {
+        return SetIsChildUserUseCase(userPreferenceRepository)
+    }
 }

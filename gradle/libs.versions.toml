@@ -1,5 +1,6 @@
 [versions]
 play-publisher = "4.1.2"
+play-age-signals = "0.0.6"
 compileSdk = "37"
 minSdk = "29"
 agp = "9.4.1"
@@ -75,6 +76,7 @@ hilt = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt
 hilt-compiler = { group = "com.google.dagger", name = "hilt-android-compiler", version.ref = "hilt" }
 hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hilt-navigation" }
 
+play-age-signals = { group = "com.google.android.play", name = "age-signals", version.ref = "play-age-signals" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebase-bom" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics-ndk" }

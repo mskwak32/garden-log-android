@@ -26,6 +26,8 @@ internal class UserPreferenceRepositoryImpl @Inject constructor(
         ::DiaryListViewOption
     ).distinctUntilChanged()
 
+    override val isChildUser: Flow<Boolean> = localSource.isChildUser
+
     override suspend fun setPlantListSortOrder(order: PlantListSortOrder) {
         localSource.setPlantListSortOrder(order.name)
     }
@@ -36,6 +38,10 @@ internal class UserPreferenceRepositoryImpl @Inject constructor(
 
     override suspend fun setDiaryListPeriodUnit(unit: DiaryListPeriodUnit) {
         localSource.setDiaryListPeriodUnit(unit.name)
+    }
+
+    override suspend fun setChildUser(value: Boolean) {
+        localSource.setChildUser(value)
     }
 }
 

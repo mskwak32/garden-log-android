@@ -2,6 +2,7 @@ package com.mskwak.datastore.source_impl
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -25,9 +26,17 @@ internal class UserPreferencesLocalSourceImpl @Inject constructor(
     override val diaryListSortOrder: Flow<String?> = observe(Keys.DIARY_LIST_SORT_ORDER)
     override val diaryListPeriodUnit: Flow<String?> = observe(Keys.DIARY_LIST_PERIOD_UNIT)
 
+    // 저장값이 없으면 false(13세 이상)로 간주
+    override val isChildUser: Flow<Boolean> = preferences
+        .map { it[Keys.IS_CHILD_USER] ?: false }
+        .distinctUntilChanged()
+
     override suspend fun setPlantListSortOrder(value: String) = set(Keys.PLANT_LIST_SORT_ORDER, value)
     override suspend fun setDiaryListSortOrder(value: String) = set(Keys.DIARY_LIST_SORT_ORDER, value)
     override suspend fun setDiaryListPeriodUnit(value: String) = set(Keys.DIARY_LIST_PERIOD_UNIT, value)
+    override suspend fun setChildUser(value: Boolean) {
+        dataStore.edit { it[Keys.IS_CHILD_USER] = value }
+    }
 
     private fun observe(key: Preferences.Key<String>): Flow<String?> =
         preferences.map { it[key] }.distinctUntilChanged()
@@ -40,5 +49,6 @@ internal class UserPreferencesLocalSourceImpl @Inject constructor(
         val PLANT_LIST_SORT_ORDER = stringPreferencesKey("plant_list_sort_order")
         val DIARY_LIST_SORT_ORDER = stringPreferencesKey("diary_list_sort_order")
         val DIARY_LIST_PERIOD_UNIT = stringPreferencesKey("diary_list_period_unit")
+        val IS_CHILD_USER = booleanPreferencesKey("is_child_user")
     }
 }

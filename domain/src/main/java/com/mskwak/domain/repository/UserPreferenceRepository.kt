@@ -9,8 +9,10 @@ import kotlinx.coroutines.flow.Flow
 interface UserPreferenceRepository {
     val plantListSortOrder: Flow<PlantListSortOrder>
     val diaryListViewOption: Flow<DiaryListViewOption>
+    val isChildUser: Flow<Boolean>
 
     suspend fun setPlantListSortOrder(order: PlantListSortOrder)
     suspend fun setDiaryListSortOrder(order: DiaryListSortOrder)
     suspend fun setDiaryListPeriodUnit(unit: DiaryListPeriodUnit)
+    suspend fun setChildUser(value: Boolean)
 }

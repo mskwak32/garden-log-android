@@ -124,6 +124,8 @@ dependencies {
     implementation(platform(libs.compose.bom))
     implementation(libs.bundles.compose)
     implementation(libs.timber)
+    implementation(libs.play.age.signals)
+    implementation(libs.kotlin.coroutines.play.services)
     implementation(libs.hilt)
     ksp(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
@@ -133,6 +135,7 @@ dependencies {
     implementation(libs.firebase.crashlytics)
 
     testImplementation(libs.bundles.test)
+    testImplementation(libs.junit)
     androidTestImplementation(libs.bundles.androidTest)
     androidTestImplementation(platform(libs.compose.bom))
     debugImplementation(libs.bundles.debug.compose)

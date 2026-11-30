@@ -9,15 +9,34 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.core.net.toUri
+import androidx.lifecycle.lifecycleScope
 import com.mskwak.common_ui.theme.GardenLogTheme
+import com.mskwak.domain.usecase.preference.GetIsChildUserUseCase
+import com.mskwak.domain.usecase.preference.SetIsChildUserUseCase
+import com.mskwak.gardendailylog.agesignals.AgeSignalsChecker
+import com.mskwak.gardendailylog.agesignals.AgeSignalsDecision
 import com.mskwak.gardendailylog.ui.MainScreen
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    @Inject
+    lateinit var ageSignalsChecker: AgeSignalsChecker
+
+    @Inject
+    lateinit var getIsChildUserUseCase: GetIsChildUserUseCase
+
+    @Inject
+    lateinit var setIsChildUserUseCase: SetIsChildUserUseCase
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        updateChildUserByAgeSignals()
         // 최근 앱 목록에서 재실행된 경우 이전 알림의 상세 화면을 다시 열지 않음
         val launchedFromHistory =
             intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
@@ -30,6 +49,15 @@ class MainActivity : ComponentActivity() {
                     openAppSetting = ::openAppSetting
                 )
             }
+        }
+    }
+
+    // 콜드 스타트마다 연령 신호를 확인해 13세 미만 여부를 갱신한다(AB 1043 대응). 프로세스당 1회만 실행된다.
+    private fun updateChildUserByAgeSignals() {
+        lifecycleScope.launch {
+            val outcome = ageSignalsChecker.check(this@MainActivity) ?: return@launch
+            val current = getIsChildUserUseCase().first()
+            setIsChildUserUseCase(AgeSignalsDecision.next(current, outcome))
         }
     }
 
