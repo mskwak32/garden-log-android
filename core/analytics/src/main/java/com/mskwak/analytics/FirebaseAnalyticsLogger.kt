@@ -74,6 +74,10 @@ class FirebaseAnalyticsLogger @Inject constructor(
                     putString("enabled", event.enabled.toString())
                 }
             )
+
+            is GardenEvent.BackupExport -> firebaseAnalytics.logEvent("backup_export", null)
+
+            is GardenEvent.BackupImport -> firebaseAnalytics.logEvent("backup_import", null)
         }
     }
 }

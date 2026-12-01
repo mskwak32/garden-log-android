@@ -1,13 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
+   Android 11 이하 백업 규칙. 클라우드 백업과 기기 간 전송을 구분할 수 없어 둘 다 이 규칙을 따른다.
+   D2D를 유지하기 위해 DB와 사진은 포함하고, 기기별 값(is_child_user)이 섞인 DataStore만 제외한다.
 -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <exclude domain="file" path="datastore/" />
 </full-backup-content>

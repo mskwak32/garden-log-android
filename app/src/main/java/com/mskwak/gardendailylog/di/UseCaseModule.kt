@@ -1,6 +1,13 @@
 package com.mskwak.gardendailylog.di
 
 import com.mskwak.domain.repository.*
+import com.mskwak.domain.usecase.alarm.CancelAllAlarmsUseCase
+import com.mskwak.domain.usecase.alarm.HasActiveAlarmsUseCase
+import com.mskwak.domain.usecase.alarm.ResetAllAlarmsUseCase
+import com.mskwak.domain.usecase.backup.ClearBackupResultUseCase
+import com.mskwak.domain.usecase.backup.ExportBackupUseCase
+import com.mskwak.domain.usecase.backup.GetBackupProgressUseCase
+import com.mskwak.domain.usecase.backup.PrepareRestoreUseCase
 import com.mskwak.domain.usecase.config.GetMinimumAppVersionUseCase
 import com.mskwak.domain.usecase.config.IsFeedbackVisibleUseCase
 import com.mskwak.domain.usecase.diary.*
@@ -24,6 +31,58 @@ import dagger.hilt.components.SingletonComponent
 @Module
 @InstallIn(SingletonComponent::class)
 class UseCaseModule {
+
+    /* Alarm UseCases */
+    @Provides
+    fun provideResetAllAlarmsUseCase(
+        plantRepository: PlantRepository,
+        plantTaskRepository: PlantTaskRepository,
+        setWateringAlarmUseCase: SetWateringAlarmUseCase,
+        setPlantTaskAlarmUseCase: SetPlantTaskAlarmUseCase
+    ) = ResetAllAlarmsUseCase(
+        plantRepository,
+        plantTaskRepository,
+        setWateringAlarmUseCase,
+        setPlantTaskAlarmUseCase
+    )
+
+    @Provides
+    fun provideCancelAllAlarmsUseCase(
+        plantRepository: PlantRepository,
+        plantTaskRepository: PlantTaskRepository,
+        wateringAlarmRepository: WateringAlarmRepository,
+        plantTaskAlarmRepository: PlantTaskAlarmRepository
+    ) = CancelAllAlarmsUseCase(
+        plantRepository,
+        plantTaskRepository,
+        wateringAlarmRepository,
+        plantTaskAlarmRepository
+    )
+
+    @Provides
+    fun provideHasActiveAlarmsUseCase(
+        plantRepository: PlantRepository,
+        plantTaskRepository: PlantTaskRepository
+    ) = HasActiveAlarmsUseCase(plantRepository, plantTaskRepository)
+
+    /* Backup UseCases */
+    @Provides
+    fun provideExportBackupUseCase(backupRepository: BackupRepository) =
+        ExportBackupUseCase(backupRepository)
+
+    @Provides
+    fun providePrepareRestoreUseCase(
+        backupRepository: BackupRepository,
+        cancelAllAlarmsUseCase: CancelAllAlarmsUseCase
+    ) = PrepareRestoreUseCase(backupRepository, cancelAllAlarmsUseCase)
+
+    @Provides
+    fun provideGetBackupProgressUseCase(backupRepository: BackupRepository) =
+        GetBackupProgressUseCase(backupRepository)
+
+    @Provides
+    fun provideClearBackupResultUseCase(backupRepository: BackupRepository) =
+        ClearBackupResultUseCase(backupRepository)
 
     /* Watering UseCases */
     @Provides

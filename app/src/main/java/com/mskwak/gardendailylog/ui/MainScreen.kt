@@ -58,6 +58,7 @@ import com.mskwak.common_ui.ui_component.LocalNavBottomBarPadding
 import com.mskwak.gardendailylog.R
 import com.mskwak.gardendailylog.ui.bottom_nav.BottomNavItem
 import com.mskwak.gardendailylog.ui.dialog.ForceUpdateDialog
+import com.mskwak.plant.dialog.ExactAlarmPermissionDialog
 import com.mskwak.plant.plantNavGraph
 import com.mskwak.plant.plant_detail.PlantDetailNavKey
 import com.mskwak.plant.plant_list.PlantListNavKey
@@ -68,7 +69,10 @@ import kotlinx.coroutines.launch
 fun MainScreen(
     viewModel: MainViewModel = hiltViewModel(),
     initialPlantId: Int? = null,
-    openAppSetting: () -> Unit
+    openAppSetting: () -> Unit,
+    showExactAlarmPrompt: Boolean = false,
+    onExactAlarmPromptShown: () -> Unit = {},
+    onExactAlarmPromptDismiss: () -> Unit = {}
 ) {
     val isForceUpdateRequired by viewModel.isForceUpdateRequired.collectAsStateWithLifecycle()
 
@@ -91,10 +95,18 @@ fun MainScreen(
     val tabScreens = BottomNavItem.items.map { it.screen }
     val isTabScreen = currentScreen in tabScreens
 
+    // 알림 권한 흐름이 끝난 뒤에만 정확한 알람 안내를 띄워 두 권한 다이얼로그가 겹치지 않게 한다.
+    var isNotificationFlowDone by remember { mutableStateOf(false) }
     NotificationPermission(
         snackbarHostState = snackbarHostState,
-        openAppSetting = openAppSetting
+        openAppSetting = openAppSetting,
+        onFlowFinished = { isNotificationFlowDone = true }
     )
+
+    if (showExactAlarmPrompt && isNotificationFlowDone) {
+        LaunchedEffect(Unit) { onExactAlarmPromptShown() }
+        ExactAlarmPermissionDialog(onDismiss = onExactAlarmPromptDismiss)
+    }
 
     BackPressFinish(currentScreen)
 
@@ -209,14 +221,18 @@ private fun RowScope.NavigationBarItem(
 @Composable
 private fun NotificationPermission(
     snackbarHostState: SnackbarHostState,
-    openAppSetting: () -> Unit
+    openAppSetting: () -> Unit,
+    onFlowFinished: () -> Unit
 ) {
     val context = LocalContext.current
     val coroutineScope = rememberCoroutineScope()
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
         onResult = { isGranted ->
-            if (!isGranted) {
+            if (isGranted) {
+                onFlowFinished()
+            } else {
+                // 스낵바는 사라질 때까지 suspend되므로, 별도 코루틴으로 띄우고 흐름 종료는 바로 알린다.
                 coroutineScope.launch {
                     val result = snackbarHostState.showSnackbar(
                         message = context.getString(R.string.message_notification_permission),
@@ -227,20 +243,20 @@ private fun NotificationPermission(
                         openAppSetting()
                     }
                 }
+                onFlowFinished()
             }
         }
     )
 
     LaunchedEffect(Unit) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val permission = Manifest.permission.POST_NOTIFICATIONS
-            if (ContextCompat.checkSelfPermission(
-                    context,
-                    permission
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                notificationPermissionLauncher.launch(permission)
-            }
+        val permission = Manifest.permission.POST_NOTIFICATIONS
+        val needsRequest = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, permission) != PackageManager.PERMISSION_GRANTED
+        if (needsRequest) {
+            notificationPermissionLauncher.launch(permission)
+        } else {
+            // 요청할 필요가 없으면 바로 끝난 것으로 본다.
+            onFlowFinished()
         }
     }
 }

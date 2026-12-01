@@ -68,4 +68,7 @@ interface PlantDao {
 
     @Query("UPDATE plant SET harvestDate = :harvestDate, harvestMemo = :harvestMemo WHERE id = :plantId")
     suspend fun updateHarvestStatus(harvestDate: LocalDate?, harvestMemo: String?, plantId: Int)
+
+    @Query("SELECT id FROM plant")
+    suspend fun getAllPlantIds(): List<Int>
 }

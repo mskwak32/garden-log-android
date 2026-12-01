@@ -128,4 +128,6 @@ internal class PlantTaskRepositoryImpl @Inject constructor(
             plantTaskDao.deleteTaskLogsByPlantId(plantId)
         }
     }
+
+    override suspend fun getAllTaskIds(): List<Int> = plantTaskDao.getAllTaskIds()
 }

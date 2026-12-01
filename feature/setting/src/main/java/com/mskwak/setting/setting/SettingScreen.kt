@@ -97,6 +97,10 @@ private fun Content(
                 label = stringResource(R.string.setting_exported_diary),
                 onClick = { onEvent(SettingEvent.ExportedDiaryListClick) }
             )
+            SettingItem(
+                label = stringResource(R.string.setting_backup),
+                onClick = { onEvent(SettingEvent.BackupClick) }
+            )
             if (state.isFeedbackVisible) {
                 SettingItem(
                     label = stringResource(R.string.setting_feedback),

@@ -14,6 +14,7 @@ data class SettingState(
 sealed interface SettingEvent : ViewEvent {
     data object RateAppClick : SettingEvent
     data object ExportedDiaryListClick : SettingEvent
+    data object BackupClick : SettingEvent
     data object FeedbackClick : SettingEvent
     data object PrivacyPolicyClick : SettingEvent
 }
@@ -21,6 +22,7 @@ sealed interface SettingEvent : ViewEvent {
 sealed interface SettingEffect : ViewEffect {
     sealed interface Navigation : SettingEffect {
         data object ToExportedDiaryList : Navigation
+        data object ToBackup : Navigation
         data object ToPrivacyPolicy : Navigation
     }
 

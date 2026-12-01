@@ -38,6 +38,7 @@ class SettingViewModel @Inject constructor(
         when (event) {
             SettingEvent.RateAppClick -> setEffect(SettingEffect.OpenPlayStore)
             SettingEvent.ExportedDiaryListClick -> setEffect(SettingEffect.Navigation.ToExportedDiaryList)
+            SettingEvent.BackupClick -> setEffect(SettingEffect.Navigation.ToBackup)
             SettingEvent.FeedbackClick -> setEffect(SettingEffect.OpenFeedbackForm)
             SettingEvent.PrivacyPolicyClick -> setEffect(SettingEffect.Navigation.ToPrivacyPolicy)
         }

@@ -10,6 +10,7 @@
     <string name="setting_app_estimation">Rate the App</string>
     <string name="setting_play_store_debug">Debug: Play Store unavailable</string>
     <string name="setting_exported_diary">Exported Diaries</string>
+    <string name="setting_backup">Backup &amp; Restore</string>
     <string name="setting_feedback">Send Feedback</string>
     <string name="setting_no_browser">No browser found.</string>
     <string name="setting_privacy_policy">Privacy Policy</string>
@@ -19,4 +20,34 @@
     <string name="exported_diary_share">Share</string>
     <string name="exported_diary_delete_confirm">Delete this file?</string>
     <string name="exported_diary_no_viewer">No app available to open PDF.</string>
+
+    <string name="backup_title">Backup &amp; Restore</string>
+    <string name="backup_export_title">Export backup</string>
+    <string name="backup_export_description">Save your plants, diaries, photos, watering records, and tasks in a single file. You can choose where to save it, such as Google Drive.</string>
+    <string name="backup_export_button">Export</string>
+    <string name="backup_import_title">Import backup</string>
+    <string name="backup_import_warning">Importing deletes all current data in the app and replaces it with the backup. Deleted data cannot be recovered.</string>
+    <string name="backup_import_button">Import</string>
+    <string name="backup_import_confirm_title">Import this backup?</string>
+    <string name="backup_import_confirm_message_prefix">All plants, diaries, photos, watering records, tasks, and alarms in the app will be\u0020</string>
+    <string name="backup_import_confirm_message_emphasis">deleted</string>
+    <string name="backup_import_confirm_message_suffix">\u0020and replaced with the contents of the backup file. If needed, export a backup first.</string>
+    <string name="backup_import_confirm_action">Delete and import</string>
+    <string name="backup_exporting_title">Creating backup</string>
+    <string name="backup_importing_title">Importing backup</string>
+    <string name="backup_progress_count">%1$d / %2$d</string>
+    <string name="backup_progress_percent">%1$d%%</string>
+    <string name="backup_do_not_exit">Do not close the app until this finishes.</string>
+    <string name="backup_restore_ready_title">Backup imported</string>
+    <string name="backup_restore_ready_message">Restart the app to apply the backup.</string>
+    <string name="backup_restart">Restart</string>
+    <string name="backup_confirm">OK</string>
+    <string name="backup_import_failed_title">Couldn\'t import</string>
+    <string name="backup_export_failed_title">Couldn\'t save backup</string>
+    <string name="backup_import_failed_corrupted">The backup file is damaged or isn\'t a Garden Diary backup. Your existing data is unchanged.</string>
+    <string name="backup_import_failed_newer_version">This backup was made with a newer version of the app. Update the app and try again. Your existing data is unchanged.</string>
+    <string name="backup_import_failed_no_space">Not enough storage space. Free up some space and try again. Your existing data is unchanged.</string>
+    <string name="backup_import_failed_unknown">Something went wrong and the backup couldn\'t be imported. Please try again. Your existing data is unchanged.</string>
+    <string name="backup_export_failed_message">Something went wrong and the backup file couldn\'t be saved. Please try again.</string>
+    <string name="backup_export_done">Backup file saved</string>
 </resources>

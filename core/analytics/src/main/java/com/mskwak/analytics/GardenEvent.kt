@@ -48,6 +48,12 @@ sealed class GardenEvent {
 
     /** 할일 알림 on/off */
     data class TaskAlarmToggle(val enabled: Boolean) : GardenEvent()
+
+    /** 백업 내보내기 완료 */
+    data object BackupExport : GardenEvent()
+
+    /** 백업 가져오기(복원 준비) 완료 */
+    data object BackupImport : GardenEvent()
 }
 
 enum class WateringSource { DETAIL, LIST, NOTIFICATION }

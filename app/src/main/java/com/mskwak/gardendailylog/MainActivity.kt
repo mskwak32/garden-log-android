@@ -1,16 +1,22 @@
 package com.mskwak.gardendailylog
 
+import android.app.AlarmManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.mutableStateOf
+import androidx.core.content.getSystemService
 import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import com.mskwak.common_ui.theme.GardenLogTheme
+import com.mskwak.domain.repository.AlarmSyncRepository
+import com.mskwak.domain.usecase.alarm.HasActiveAlarmsUseCase
 import com.mskwak.domain.usecase.preference.GetIsChildUserUseCase
 import com.mskwak.domain.usecase.preference.SetIsChildUserUseCase
 import com.mskwak.gardendailylog.agesignals.AgeSignalsChecker
@@ -18,8 +24,10 @@ import com.mskwak.gardendailylog.agesignals.AgeSignalsDecision
 import com.mskwak.gardendailylog.ui.MainScreen
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -33,10 +41,20 @@ class MainActivity : ComponentActivity() {
     @Inject
     lateinit var setIsChildUserUseCase: SetIsChildUserUseCase
 
+    @Inject
+    lateinit var alarmSyncRepository: AlarmSyncRepository
+
+    @Inject
+    lateinit var hasActiveAlarmsUseCase: HasActiveAlarmsUseCase
+
+    // 복원 후 첫 실행에서 정확한 알람 권한 안내가 필요한지 여부
+    private val exactAlarmPromptNeeded = mutableStateOf(false)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         updateChildUserByAgeSignals()
+        checkExactAlarmPrompt()
         // 최근 앱 목록에서 재실행된 경우 이전 알림의 상세 화면을 다시 열지 않음
         val launchedFromHistory =
             intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
@@ -46,9 +64,33 @@ class MainActivity : ComponentActivity() {
             GardenLogTheme {
                 MainScreen(
                     initialPlantId = initialPlantId,
-                    openAppSetting = ::openAppSetting
+                    openAppSetting = ::openAppSetting,
+                    showExactAlarmPrompt = exactAlarmPromptNeeded.value,
+                    onExactAlarmPromptShown = ::markExactAlarmPrompted,
+                    onExactAlarmPromptDismiss = { exactAlarmPromptNeeded.value = false }
                 )
             }
+        }
+    }
+
+    // 복원 직후(알람 미동기화)인데 정확한 알람 권한이 없고 등록할 알람이 있을 때만 안내한다. 한 번 묻고 나면 다시 묻지 않는다.
+    private fun checkExactAlarmPrompt() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        lifecycleScope.launch {
+            val needed = withContext(Dispatchers.IO) {
+                !alarmSyncRepository.isAlarmSynced() &&
+                    !alarmSyncRepository.isExactAlarmPrompted() &&
+                    getSystemService<AlarmManager>()?.canScheduleExactAlarms() == false &&
+                    hasActiveAlarmsUseCase()
+            }
+            exactAlarmPromptNeeded.value = needed
+        }
+    }
+
+    // 다이얼로그를 띄우는 시점에 표식을 남겨 이후 실행에서는 묻지 않게 한다.
+    private fun markExactAlarmPrompted() {
+        lifecycleScope.launch(Dispatchers.IO) {
+            alarmSyncRepository.markExactAlarmPrompted()
         }
     }
 

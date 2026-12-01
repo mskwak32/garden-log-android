@@ -5,8 +5,10 @@ import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.analytics
 import com.google.firebase.crashlytics.crashlytics
+import com.mskwak.data.backup.PendingRestoreApplier
 import com.mskwak.domain.usecase.picture.DeleteUnusedPicturesUseCase
 import com.mskwak.domain.usecase.preference.GetIsChildUserUseCase
+import com.mskwak.gardendailylog.alarm.AlarmSyncer
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
@@ -25,13 +27,23 @@ class AppApplication : Application() {
     @Inject
     lateinit var getIsChildUserUseCase: GetIsChildUserUseCase
 
+    @Inject
+    lateinit var alarmSyncer: AlarmSyncer
+
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onCreate() {
+        // DB를 열기 전에 예약된 복원을 적용하고, 준비 도중 남은 파일을 정리한다.
+        // Hilt 주입은 super.onCreate()에서 일어나므로 이 호출은 주입된 객체를 쓰지 않는다.
+        PendingRestoreApplier(this).run {
+            applyIfPending()
+            cleanUpStaleStaging()
+        }
         super.onCreate()
         initTimber()
         initFirebase()
         cleanUpUnusedPictures()
+        syncAlarms()
     }
 
     private fun initTimber() {
@@ -66,6 +78,19 @@ class AppApplication : Application() {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "Failed to delete unused pictures")
+            }
+        }
+    }
+
+    // 복원이나 재설치 직후처럼 알람이 아직 등록되지 않은 경우 한 번 재등록한다.
+    private fun syncAlarms() {
+        appScope.launch {
+            try {
+                alarmSyncer.syncIfNeeded()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.e(e, "Failed to sync alarms")
             }
         }
     }

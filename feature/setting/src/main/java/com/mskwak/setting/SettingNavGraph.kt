@@ -4,6 +4,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import com.mskwak.setting.backup.BackupNavKey
+import com.mskwak.setting.backup.BackupScreen
 import com.mskwak.setting.exported_list.ExportedDiaryListNavKey
 import com.mskwak.setting.exported_list.ExportedDiaryListScreen
 import com.mskwak.setting.privacy.PrivacyPolicyNavKey
@@ -26,6 +28,10 @@ fun EntryProviderScope<NavKey>.settingNavGraph(
                         backStack.add(ExportedDiaryListNavKey)
                     }
 
+                    is SettingEffect.Navigation.ToBackup -> {
+                        backStack.add(BackupNavKey)
+                    }
+
                     is SettingEffect.Navigation.ToPrivacyPolicy -> {
                         backStack.add(PrivacyPolicyNavKey)
                     }
@@ -36,6 +42,12 @@ fun EntryProviderScope<NavKey>.settingNavGraph(
 
     entry<ExportedDiaryListNavKey> {
         ExportedDiaryListScreen(
+            onNavigateBack = { backStack.removeLastOrNull() }
+        )
+    }
+
+    entry<BackupNavKey> {
+        BackupScreen(
             onNavigateBack = { backStack.removeLastOrNull() }
         )
     }

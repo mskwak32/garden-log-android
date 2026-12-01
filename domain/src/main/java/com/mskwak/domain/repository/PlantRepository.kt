@@ -21,6 +21,7 @@ interface PlantRepository {
      */
     suspend fun getPlantNames(): Map<Int, String>
     suspend fun getPlantIdsWithAlarmActivation(): Map<Int, Boolean>
+    suspend fun getAllPlantIds(): List<Int>
     suspend fun updateWateringAlarmActivation(isActive: Boolean, plantId: Int)
     suspend fun updateHarvestStatus(plantId: Int, harvestDate: LocalDate?, harvestMemo: String?)
 }

@@ -32,4 +32,7 @@ dependencies {
     implementation(libs.hilt)
     ksp(libs.hilt.compiler)
     implementation(libs.timber)
+    implementation(libs.kotlin.coroutines)
+
+    testImplementation(libs.junit)
 }

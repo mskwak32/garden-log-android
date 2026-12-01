@@ -42,4 +42,12 @@ internal abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindUserPreferenceRepository(impl: UserPreferenceRepositoryImpl): UserPreferenceRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAlarmSyncRepository(impl: AlarmSyncRepositoryImpl): AlarmSyncRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBackupRepository(impl: BackupRepositoryImpl): BackupRepository
 }

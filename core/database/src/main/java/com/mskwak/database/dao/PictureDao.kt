@@ -50,4 +50,7 @@ interface PictureDao {
         """
     )
     suspend fun getDiaryPicturesOneShot(diaryId: Int): List<PictureEntity>
+
+    @Query("UPDATE picture SET path = :path WHERE id = :id")
+    suspend fun updatePath(id: Int, path: String)
 }

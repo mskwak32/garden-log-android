@@ -1,9 +1,9 @@
 package com.mskwak.database.di
 
 import android.app.Application
-import androidx.room.Room
+import com.mskwak.database.DatabaseFileSource
 import com.mskwak.database.GardenDatabase
-import com.mskwak.database.migration.*
+import com.mskwak.database.source_impl.DatabaseFileSourceImpl
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -16,20 +16,7 @@ class DatabaseModule {
     @Provides
     @Singleton
     fun provideGardenDatabase(application: Application): GardenDatabase {
-        return Room
-            .databaseBuilder(application, GardenDatabase::class.java, GardenDatabase.DATABASE_NAME)
-            .addMigrations(
-                MIGRATION_1_2,
-                MIGRATION_2_3,
-                MIGRATION_3_4,
-                MIGRATION_4_5,
-                MIGRATION_5_6,
-                MIGRATION_6_7,
-                MIGRATION_7_8,
-                MIGRATION_8_9,
-                MIGRATION_9_10
-            )
-            .build()
+        return GardenDatabase.build(application, GardenDatabase.DATABASE_NAME)
     }
 
     @Provides
@@ -51,4 +38,9 @@ class DatabaseModule {
     @Provides
     @Singleton
     fun providePlantTaskDao(gardenDatabase: GardenDatabase) = gardenDatabase.plantTaskDao()
+
+    @Provides
+    @Singleton
+    fun provideDatabaseFileSource(application: Application, gardenDatabase: GardenDatabase): DatabaseFileSource =
+        DatabaseFileSourceImpl(application, gardenDatabase)
 }

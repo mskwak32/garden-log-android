@@ -106,4 +106,7 @@ interface PlantTaskDao {
 
     @Query("DELETE FROM plant_task_log WHERE plantId = :plantId")
     suspend fun deleteTaskLogsByPlantId(plantId: Int)
+
+    @Query("SELECT id FROM plant_task")
+    suspend fun getAllTaskIds(): List<Int>
 }

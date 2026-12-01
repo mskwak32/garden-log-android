@@ -148,4 +148,6 @@ internal class PlantRepositoryImpl @Inject constructor(
     ) {
         plantDao.updateHarvestStatus(harvestDate, harvestMemo, plantId)
     }
+
+    override suspend fun getAllPlantIds(): List<Int> = plantDao.getAllPlantIds()
 }

@@ -51,6 +51,7 @@ interface PlantTaskRepository {
     ): Flow<List<PlantTaskLog>>
 
     suspend fun getActiveAlarmTaskIds(): List<Int>
+    suspend fun getAllTaskIds(): List<Int>
     suspend fun getTaskIdsByPlantId(plantId: Int): List<Int>
     suspend fun updateAlarmActivation(taskId: Int, isActive: Boolean)
 
