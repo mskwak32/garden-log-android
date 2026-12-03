@@ -53,13 +53,13 @@ internal class PdfDataSourceImpl @Inject constructor(
         private const val PLANT_IMAGE_HEIGHT = PLANT_IMAGE_WIDTH / 1.5f
 
         // 하루 블록 사이 간격 / 블록 내부 간격
-        private const val DAY_SPACING = 26f
+        private const val DAY_SPACING = 34f
         private const val ENTRY_GAP = 10f
         private const val AFTER_BLOCK_GAP = 8f
 
-        // 날짜 줄 아래 구분선: 글자 아래 간격, 구분선 아래 간격
-        private const val DIVIDER_OFFSET = 7f
-        private const val DIVIDER_AFTER_GAP = 10f
+        // 날짜 글자 아래 간격 / 날짜와 요일 사이 간격
+        private const val DATE_AFTER_GAP = 10f
+        private const val DATE_WEEKDAY_GAP = 8f
 
         // 긴 블록을 쪼갤 때 날짜와 함께 두는 최소 본문 줄 수
         private const val HEAD_TEXT_LINES = 3
@@ -77,6 +77,7 @@ internal class PdfDataSourceImpl @Inject constructor(
         private const val CHIP_ICON_SIZE = 10f
         private const val CHIP_ICON_GAP = 3f
         private const val CHIP_TEXT_SIZE = 10f
+        private const val CHIP_LEFT_GAP = 12f
 
         // 표지 라벨 열 너비
         private const val LABEL_COLUMN_WIDTH = 72f
@@ -451,8 +452,8 @@ internal class PdfDataSourceImpl @Inject constructor(
         private fun entryHeight(entry: DiaryEntryPdf) =
             imagesHeight(entry.imagePaths.size) + textHeight(entry.content)
 
-        /** 날짜 줄 + 구분선 높이 */
-        private fun dateHeadHeight() = DATE_TEXT_SIZE + DIVIDER_OFFSET + 1f + DIVIDER_AFTER_GAP
+        /** 날짜 줄 높이 (글자 + 아래 간격) */
+        private fun dateHeadHeight() = DATE_TEXT_SIZE + DATE_AFTER_GAP
 
         private fun measureDay(day: DiaryPdf): Float {
             var height = dateHeadHeight() + tasksHeight(day)
@@ -501,35 +502,33 @@ internal class PdfDataSourceImpl @Inject constructor(
             y += AFTER_BLOCK_GAP
         }
 
-        /** 날짜 + 요일, 오른쪽 끝 물주기 칩, 아래 구분선 */
+        /** 날짜 + 요일, 요일 오른쪽에 붙는 물주기 칩 */
         private fun drawDateLine(day: DiaryPdf) {
             ensureSpace(dateHeadHeight())
             val dateText = day.date.format(dateFormatter)
+            val weekdayText = day.date.format(weekdayFormatter)
             val baseline = y + datePaint.textSize
+            val weekdayLeft = MARGIN + datePaint.measureText(dateText) + DATE_WEEKDAY_GAP
             canvas.drawText(dateText, MARGIN, baseline, datePaint)
-            canvas.drawText(
-                day.date.format(weekdayFormatter),
-                MARGIN + datePaint.measureText("$dateText "),
-                baseline,
-                weekdayPaint
-            )
-            if (day.hasWateringRecord) drawWaterChip(y)
-
-            val dividerY = baseline + DIVIDER_OFFSET
-            canvas.drawRect(MARGIN, dividerY, MARGIN + CONTENT_WIDTH, dividerY + 1f, dividerPaint)
-            y = dividerY + 1f + DIVIDER_AFTER_GAP
+            canvas.drawText(weekdayText, weekdayLeft, baseline, weekdayPaint)
+            if (day.hasWateringRecord) {
+                val chipLeft = weekdayLeft + weekdayPaint.measureText(weekdayText) + CHIP_LEFT_GAP
+                // 날짜 글자 세로 중앙에 칩 중앙을 맞춘다
+                val metrics = datePaint.fontMetrics
+                val chipCenterY = baseline + (metrics.ascent + metrics.descent) / 2f
+                drawWaterChip(chipLeft, chipCenterY)
+            }
+            y += dateHeadHeight()
         }
 
-        /** 오른쪽 정렬된 알약 모양 물주기 칩 (물방울 아이콘 + 라벨) */
-        private fun drawWaterChip(top: Float) {
+        /** 알약 모양 물주기 칩 (물방울 아이콘 + 라벨). left에서 시작, centerY에 세로 중앙 */
+        private fun drawWaterChip(left: Float, centerY: Float) {
             val label = context.getString(R.string.pdf_watering_chip)
             val width = CHIP_PADDING * 2 + CHIP_ICON_SIZE + CHIP_ICON_GAP +
                     chipTextPaint.measureText(label)
-            val right = MARGIN + CONTENT_WIDTH
-            val left = right - width
-            val centerY = top + CHIP_HEIGHT / 2f
+            val top = centerY - CHIP_HEIGHT / 2f
             canvas.drawRoundRect(
-                RectF(left, top, right, top + CHIP_HEIGHT),
+                RectF(left, top, left + width, top + CHIP_HEIGHT),
                 CHIP_HEIGHT / 2f,
                 CHIP_HEIGHT / 2f,
                 chipPaint

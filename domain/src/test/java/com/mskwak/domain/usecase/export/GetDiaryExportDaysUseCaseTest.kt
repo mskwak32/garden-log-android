@@ -58,6 +58,18 @@ class GetDiaryExportDaysUseCaseTest {
         assertTrue(result.isEmpty())
     }
 
+    @Test
+    fun 물주기_제외시_물주기만_있는_날은_빠지고_나머지_날은_물주기_표시가_없다() = runBlocking {
+        val result = useCase(
+            diaries = listOf(Diary(1, 1, "싹이 올라옴", null, diaryDay)),
+            wateringDates = listOf(diaryDay, wateringOnlyDay),
+            taskLogs = listOf(taskLog(taskOnlyDay, "웃거름 주기"))
+        ).invoke(1, start, end, includeWatering = false)
+
+        assertEquals(listOf(taskOnlyDay, diaryDay), result.map { it.date })
+        assertTrue(result.none { it.hasWateringRecord })
+    }
+
     private fun taskLog(date: LocalDate, title: String, memo: String? = null) =
         PlantTaskLog(plantId = 1, taskId = 1, title = title, date = date, content = memo)
 

@@ -16,18 +16,22 @@ class GetDiaryExportDaysUseCase(
     /**
      * 기간 내 일기, 물주기, 할일 완료 기록을 날짜별로 묶어 날짜 오름차순으로 반환한다.
      * 세 기록이 모두 없으면 빈 목록.
+     * includeWatering이 false면 물주기 기록을 빼므로 물주기만 있는 날은 제외된다.
      */
     suspend operator fun invoke(
         plantId: Int,
         startDate: LocalDate,
-        endDate: LocalDate
+        endDate: LocalDate,
+        includeWatering: Boolean = true
     ): List<DiaryExport> {
         val diariesByDate = diaryRepository
             .getDiariesByPlantIdAndDateRange(plantId, startDate, endDate)
             .groupBy { it.createdDate }
-        val wateringDates = wateringLogRepository
-            .getWateringDatesByRange(plantId, startDate, endDate)
-            .toSet()
+        val wateringDates = if (includeWatering) {
+            wateringLogRepository.getWateringDatesByRange(plantId, startDate, endDate).toSet()
+        } else {
+            emptySet()
+        }
         val taskLogsByDate = plantTaskRepository
             .getPlantTaskLogsByRange(plantId, startDate, endDate)
             .groupBy { it.date }

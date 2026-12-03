@@ -97,6 +97,7 @@
     <string name="diary_export_notice_title">出力前にご確認ください 📋</string>
     <string name="diary_export_notice_body">📁 保存場所\nファイル > ダウンロード > GardenLog\n\n💾 注意事項\nアプリを削除してもファイルは端末に残り\nストレージを使用します。</string>
     <string name="diary_export_include_first_page">最初のページ（植物詳細）を含む</string>
+    <string name="diary_export_include_watering">水やり記録を含める</string>
     <string name="diary_export_start_date">開始日</string>
     <string name="diary_export_end_date">終了日</string>
     <string name="diary_export_button">PDFで出力</string>

@@ -97,6 +97,7 @@
     <string name="diary_export_notice_title">내보내기 전 확인해주세요 📋</string>
     <string name="diary_export_notice_body">📁 저장 위치\n내 파일 > Downloads > GardenLog\n\n💾 주의사항\n앱을 삭제해도 파일이 기기에 남아\n저장공간을 차지합니다.</string>
     <string name="diary_export_include_first_page">첫 페이지(식물 상세) 포함</string>
+    <string name="diary_export_include_watering">물주기 기록 포함</string>
     <string name="diary_export_start_date">시작 날짜</string>
     <string name="diary_export_end_date">종료 날짜</string>
     <string name="diary_export_button">PDF로 내보내기</string>

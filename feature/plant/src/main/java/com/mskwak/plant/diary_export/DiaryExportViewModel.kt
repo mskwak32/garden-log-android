@@ -64,6 +64,10 @@ class DiaryExportViewModel @AssistedInject constructor(
                 setState { copy(includeFirstPage = event.include) }
             }
 
+            is DiaryExportEvent.OnIncludeWateringChanged -> {
+                setState { copy(includeWatering = event.include) }
+            }
+
             is DiaryExportEvent.OnStartDateChanged -> {
                 setState { copy(startDate = event.date) }
             }
@@ -84,7 +88,12 @@ class DiaryExportViewModel @AssistedInject constructor(
             setState { copy(isExporting = true) }
 
             try {
-                val days = getDiaryExportDaysUseCase(plantId, state.startDate, state.endDate)
+                val days = getDiaryExportDaysUseCase(
+                    plantId,
+                    state.startDate,
+                    state.endDate,
+                    includeWatering = state.includeWatering
+                )
 
                 if (days.isEmpty()) {
                     setState { copy(isExporting = false) }

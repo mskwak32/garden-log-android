@@ -97,6 +97,7 @@
     <string name="diary_export_notice_title">Please check before exporting 📋</string>
     <string name="diary_export_notice_body">📁 Save Location\nFiles > Downloads > GardenLog\n\n💾 Note\nFiles will remain on your device\neven after uninstalling the app.</string>
     <string name="diary_export_include_first_page">Include first page (plant details)</string>
+    <string name="diary_export_include_watering">Include watering records</string>
     <string name="diary_export_start_date">Start Date</string>
     <string name="diary_export_end_date">End Date</string>
     <string name="diary_export_button">Export as PDF</string>

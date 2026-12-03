@@ -100,6 +100,21 @@ private fun Content(
                     )
                 }
 
+                // 물주기 기록 포함 여부
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Checkbox(
+                        checked = state.includeWatering,
+                        onCheckedChange = { onEvent(DiaryExportEvent.OnIncludeWateringChanged(it)) }
+                    )
+                    Text(
+                        text = stringResource(R.string.diary_export_include_watering),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
+
                 Spacer(Modifier.height(24.dp))
                 HorizontalDivider()
                 Spacer(Modifier.height(24.dp))

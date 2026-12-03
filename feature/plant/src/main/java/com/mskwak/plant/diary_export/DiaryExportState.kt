@@ -10,6 +10,7 @@ import java.time.LocalDate
 data class DiaryExportState(
     val plantName: String = "",
     val includeFirstPage: Boolean = true,
+    val includeWatering: Boolean = true,
     val startDate: LocalDate = LocalDate.now(),
     val endDate: LocalDate = LocalDate.now(),
     // 일기·물주기·할일 전체 기록 범위. 기록이 없으면 null
@@ -20,6 +21,7 @@ data class DiaryExportState(
 sealed interface DiaryExportEvent : ViewEvent {
     data object OnBackClicked : DiaryExportEvent
     data class OnIncludeFirstPageChanged(val include: Boolean) : DiaryExportEvent
+    data class OnIncludeWateringChanged(val include: Boolean) : DiaryExportEvent
     data class OnStartDateChanged(val date: LocalDate) : DiaryExportEvent
     data class OnEndDateChanged(val date: LocalDate) : DiaryExportEvent
     data object OnExportClicked : DiaryExportEvent
