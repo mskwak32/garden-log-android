@@ -47,7 +47,6 @@ import com.mskwak.common_ui.IconPack
 import com.mskwak.common_ui.icon.ArrowBackBlack
 import com.mskwak.common_ui.theme.GardenLogTheme
 import com.mskwak.common_ui.ui_component.LocalNavBottomBarPadding
-import com.mskwak.common_ui.util.restartApp
 import com.mskwak.domain.model.BackupProgress
 import com.mskwak.setting.R
 
@@ -60,7 +59,8 @@ private val ImportMimeTypes = arrayOf(
 @Composable
 fun BackupScreen(
     viewModel: BackupViewModel = hiltViewModel(),
-    onNavigateBack: () -> Unit
+    onNavigateBack: () -> Unit,
+    onRestartApp: () -> Unit
 ) {
     val state by viewModel.viewState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -109,7 +109,7 @@ fun BackupScreen(
         )
 
         BackupProgress.RestoreReady -> BackupRestoreReadyDialog(
-            onRestart = { restartApp(context) }
+            onRestart = onRestartApp
         )
 
         is BackupProgress.Failed -> BackupFailedDialog(

@@ -1,4 +1,4 @@
-package com.mskwak.common_ui.util
+package com.mskwak.gardendailylog.util
 
 import android.content.Context
 import android.content.Intent

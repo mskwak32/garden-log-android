@@ -16,7 +16,8 @@ import com.mskwak.setting.setting.SettingScreen
 import com.mskwak.setting.setting.SettingViewModel
 
 fun EntryProviderScope<NavKey>.settingNavGraph(
-    backStack: NavBackStack<NavKey>
+    backStack: NavBackStack<NavKey>,
+    onRestartApp: () -> Unit
 ) {
     entry<SettingNavKey> {
         val viewModel = hiltViewModel<SettingViewModel>()
@@ -48,7 +49,8 @@ fun EntryProviderScope<NavKey>.settingNavGraph(
 
     entry<BackupNavKey> {
         BackupScreen(
-            onNavigateBack = { backStack.removeLastOrNull() }
+            onNavigateBack = { backStack.removeLastOrNull() },
+            onRestartApp = onRestartApp
         )
     }
 

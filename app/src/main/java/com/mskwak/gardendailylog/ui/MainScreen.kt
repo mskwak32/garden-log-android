@@ -63,6 +63,7 @@ import com.mskwak.plant.plantNavGraph
 import com.mskwak.plant.plant_detail.PlantDetailNavKey
 import com.mskwak.plant.plant_list.PlantListNavKey
 import com.mskwak.setting.settingNavGraph
+import com.mskwak.gardendailylog.util.restartApp
 import kotlinx.coroutines.launch
 
 @Composable
@@ -96,6 +97,7 @@ fun MainScreen(
     val isTabScreen = currentScreen in tabScreens
 
     // 알림 권한 흐름이 끝난 뒤에만 정확한 알람 안내를 띄워 두 권한 다이얼로그가 겹치지 않게 한다.
+    val context = LocalContext.current
     var isNotificationFlowDone by remember { mutableStateOf(false) }
     NotificationPermission(
         snackbarHostState = snackbarHostState,
@@ -122,7 +124,7 @@ fun MainScreen(
                 modifier = Modifier.fillMaxSize(),
                 entryProvider = entryProvider {
                     plantNavGraph(backStack)
-                    settingNavGraph(backStack)
+                    settingNavGraph(backStack, onRestartApp = { restartApp(context) })
                 },
                 entryDecorators = listOf(
                     rememberSaveableStateHolderNavEntryDecorator(),
