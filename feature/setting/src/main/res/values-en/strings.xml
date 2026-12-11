@@ -23,7 +23,7 @@
 
     <string name="backup_title">Backup &amp; Restore</string>
     <string name="backup_export_title">Export backup</string>
-    <string name="backup_export_description">Save your plants, diaries, photos, watering records, and tasks in a single file. You can choose where to save it, such as Google Drive.</string>
+    <string name="backup_export_description">Save your plants, diaries, photos, watering records, and tasks in a single file. To save somewhere else, such as Google Drive, open the menu (☰) at the top left of the save screen.</string>
     <string name="backup_export_button">Export</string>
     <string name="backup_import_title">Import backup</string>
     <string name="backup_import_warning">Importing deletes all current data in the app and replaces it with the backup. Deleted data cannot be recovered.</string>

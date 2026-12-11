@@ -23,7 +23,7 @@
 
     <string name="backup_title">バックアップと復元</string>
     <string name="backup_export_title">バックアップのエクスポート</string>
-    <string name="backup_export_description">植物、日記、写真、水やり、タスクを1つのファイルに保存します。Google Driveなど、保存先を選べます。</string>
+    <string name="backup_export_description">植物、日記、写真、水やり、タスクを1つのファイルに保存します。保存画面の左上のメニュー(☰)から、Google ドライブなど別の場所を選べます。</string>
     <string name="backup_export_button">エクスポート</string>
     <string name="backup_import_title">バックアップのインポート</string>
     <string name="backup_import_warning">インポートすると、現在のアプリのすべてのデータが削除され、バックアップの内容に置き換わります。削除したデータは元に戻せません。</string>
