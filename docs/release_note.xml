@@ -1,30 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<release version="2.12">
+<release version="2.13">
     <ko-KR>
-        새 기능: 알림에서 바로 기록
-        - 물주기·할일 알림에서 버튼 하나로 완료를 기록할 수 있어요.
+        새 기능: 백업 및 복원
+        - 설정에서 식물, 일기, 사진, 물주기, 할일을 파일 하나로 백업할 수 있어요.
+        - Google Drive 같은 원하는 위치에 저장하고, 새 기기에서 가져올 수 있어요.
 
         PDF 내보내기 개선
-        - 일기가 없는 날도 물주기와 완료한 할일이 함께 담겨요.
-        - 일기가 페이지 끝에 걸리면 다음 페이지에서 시작해요.
-        - 요일, 물주기 표시, 페이지 번호를 넣어 보기 좋게 다듬었어요.
+        - 물주기 기록을 PDF에 넣을지 고를 수 있어요.
+        - 날짜와 물주기 표시를 더 보기 좋게 다듬었어요.
     </ko-KR>
     <en-US>
-        New: Log from notifications
-        - Mark watering and tasks as done right from the notification.
+        New: Backup and restore
+        - Back up your plants, diaries, photos, watering and tasks to a single file in Settings.
+        - Save it anywhere, like Google Drive, and restore it on a new device.
 
         Better PDF export
-        - Days without a diary now include watering and completed tasks.
-        - Entries that don't fit at the bottom of a page now start on the next page.
-        - Added weekdays, watering labels and page numbers.
+        - Choose whether to include watering records in the PDF.
+        - Cleaner layout for dates and watering labels.
     </en-US>
     <ja-JP>
-        新機能：通知からすぐ記録
-        - 水やり・タスクの通知からボタンひとつで完了を記録できます。
+        新機能：バックアップと復元
+        - 設定から植物、日記、写真、水やり、タスクをひとつのファイルにバックアップできます。
+        - Google Driveなど好きな場所に保存し、新しい端末で復元できます。
 
         PDF出力の改善
-        - 日記がない日も水やりと完了したタスクが含まれます。
-        - 日記がページ末尾にかかる場合は次のページから始まります。
-        - 曜日、水やり表示、ページ番号を追加しました。
+        - 水やり記録をPDFに含めるか選べるようになりました。
+        - 日付と水やり表示のレイアウトを見やすく整えました。
     </ja-JP>
 </release>
